@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veille sur les Données</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Veille sur les Données : Collecte, Nettoyage et Analyse</h1>
+        <p>Voici mes recherches et insights sur les étapes clés du traitement des données.</p>
+    </header>
+
+    <main>
+        <section id="collecte">
+            <h2>1. Collecte de Données</h2>
+            <div class="definition">
+                <strong>Définition :</strong> La collecte de données désigne le processus de rassemblement d'informations pertinentes provenant de diverses sources afin de constituer un ensemble de données (dataset) exploitable pour des analyses futures.
+            </div>
+            <p>La collecte de données est la première étape cruciale dans tout projet data. Elle consiste à rassembler des informations pertinentes à partir de diverses sources pour constituer un dataset (ensemble de données) utilisable.</p>
+            <h3>Sources de Données</h3>
+            <ul>
+                <li><strong>APIs (Interfaces de Programmation) :</strong> Utilisation des bibliothèques comme <code>requests</code> en Python pour récupérer des données automatiquement depuis des services web (ex: API Twitter pour des tweets, ou OpenWeatherMap pour la météo). C'est comme demander des infos à un serveur distant.</li>
+                <li><strong>Web Scraping (Extraction Web) :</strong> Avec des outils comme BeautifulSoup et Scrapy en Python, extraire des données directement des pages web.</li>
+                <li><strong>Bases de Données :</strong> Utilisation de SQL (langage de requête) pour les bases organisées en tableaux (comme MySQL ou PostgreSQL), ou NoSQL (comme MongoDB) pour des données plus libres et variées.</li>
+                <li><strong>Fichiers :</strong> Formats courants comme CSV (tableaux simples), JSON (données structurées) ou Excel. Utilisation de pandas (une bibliothèque Python) pour lire les données et les manipuler facilement.</li>
+            </ul>
+            <h3>Conseils Pratiques</h3>
+            <ul>
+                <li>Vérifier la qualité et la fiabilité des sources dès le départ pour éviter les mauvaises surprises.</li>
+                <li>Considérer la quantité de données : pour de gros volumes, opter pour des outils comme Apache Kafka (qui gère le flux de données en continu).</li>
+                <li>Respecter le RGPD (règlement européen sur la protection des données personnelles) et les droits d'auteur.</li>
+            </ul>
+            <p>Cette étape pose les fondations pour les suivantes : des données mal collectées rendront le nettoyage et l'analyse beaucoup plus difficiles.</p>
+        </section>
+
+        <section id="nettoyage">
+            <h2>2. Nettoyage des Données</h2>
+            <div class="definition">
+                <strong>Définition :</strong> Le nettoyage des données consiste à corriger, supprimer ou transformer les éléments erronés, manquants ou incohérents dans un dataset pour assurer sa qualité et sa fiabilité avant l'analyse.
+            </div>
+            <p>Après la collecte, les données brutes sont souvent "sales" : il manque des valeurs, il y a des doublons (lignes répétées), des erreurs de format. Le nettoyage est essentiel pour rendre les données utilisables et fiables pour l'analyse.</p>
+            <h3>Techniques Courantes</h3>
+            <ul>
+                <li><strong>Valeurs Manquantes :</strong> Utiliser <code>fillna()</code> (une fonction de pandas) pour les remplacer par des valeurs comme la moyenne (moyenne des autres valeurs), la médiane (valeur du milieu), ou supprimer si elles sont trop nombreuses.</li>
+                <li><strong>Doublons :</strong> <code>drop_duplicates()</code> (fonction pandas) pour supprimer les lignes identiques et éviter les biais.</li>
+                <li><strong>Normalisation :</strong> Uniformiser les formats (par exemple, dates ou adresses) avec des expressions régulières (regex, pour chercher des patterns dans le texte) ou des bibliothèques comme dateutil.</li>
+                <li><strong>Valeurs Aberrantes (Outliers) :</strong> Détecter avec des méthodes statistiques comme l'IQR (écart interquartile, une façon de mesurer la dispersion des données) et décider de les garder ou les supprimer.</li>
+            </ul>
+            <h3>Outils Recommandés</h3>
+            <ul>
+                <li><strong>Pandas :</strong> Bibliothèque Python essentielle pour manipuler et nettoyer les données facilement.</li>
+                <li><strong>OpenRefine :</strong> Outil gratuit pour nettoyer les données de façon interactive, sans coder.</li>
+                <li><strong>Great Expectations :</strong> Pour vérifier automatiquement la qualité des données et détecter les problèmes.</li>
+            </ul>
+            <h3>Erreurs à Éviter</h3>
+            <ul>
+                <li>Ne pas supprimer trop de données : mieux vaut les compléter intelligemment (remplir les cases vides de façon logique) pour garder plus d'informations.</li>
+                <li>Noter toutes les modifications apportées aux données pour pouvoir les retracer plus tard.</li>
+                <li>Tester le code sur de petits groupes de données avant de l'appliquer à tout l'ensemble.</li>
+            </ul>
+            <p>Un bon nettoyage transforme des données brutes en un dataset propre, prêt pour l'analyse. Cela peut prendre jusqu'à 80% du temps d'un projet data, mais c'est crucial !</p>
+        </section>
+
+        <section id="analyse">
+            <h2>3. Analyse des Données</h2>
+            <div class="definition">
+                <strong>Définition :</strong> L'analyse des données est le processus d'examen, d'interprétation et de modélisation des données pour en extraire des insights, des tendances ou des prédictions utiles à la prise de décision.
+            </div>
+            <p>L'analyse consiste à extraire des informations utiles (insights) des données nettoyées. Elle peut être descriptive (décrire ce qu'il y a), exploratoire (explorer les liens) ou prédictive (prévoir l'avenir), selon ce que vous voulez savoir.</p>
+            <h3>Types d'Analyse</h3>
+            <ul>
+                <li><strong>Descriptive :</strong> Résumer les données (calculer des moyennes, voir les distributions) avec pandas et NumPy (bibliothèques Python pour les maths).</li>
+                <li><strong>Exploratoire :</strong> Visualiser les relations entre variables avec des graphiques, grâce à Matplotlib, Seaborn ou Plotly.</li>
+                <li><strong>Prédictive :</strong> Utiliser scikit-learn pour créer des modèles d'apprentissage automatique (machine learning) comme la régression (prévoir des nombres) ou la classification (classer en catégories).</li>
+            </ul>
+            <h3>Workflow Typique</h3>
+            <ol>
+                <li>Poser une question claire ou une hypothèse (ex: "Les ventes augmentent-elles en été ?").</li>
+                <li>Explorer les données (EDA - Analyse Exploratoire des Données : regarder les stats de base, les graphiques).</li>
+                <li>Choisir et appliquer des méthodes statistiques ou de machine learning.</li>
+                <li>Interpréter les résultats et les présenter clairement (findings = découvertes).</li>
+            </ol>
+            <h3>Outils Essentiels</h3>
+            <ul>
+                <li><strong>Jupyter Notebook :</strong> Environnement pour analyser les données de façon interactive et noter vos étapes.</li>
+                <li><strong>Tableau ou Power BI :</strong> Outils pour créer des visualisations avancées sans beaucoup de code.</li>
+                <li><strong>SQL :</strong> Pour analyser de gros volumes de données directement dans la base de données.</li>
+            </ul>
+            <h3>Conseils Pratiques</h3>
+            <ul>
+                <li>Commencer par visualiser les données pour mieux les comprendre.</li>
+                <li>Évaluer les modèles avec des métriques adaptées (accuracy = précision pour la classification, RMSE = erreur moyenne pour les prédictions numériques).</li>
+                <li>Utiliser le storytelling avec les données pour présenter les découvertes comme une histoire simple, compréhensible par tous.</li>
+            </ul>
+            <p>L'analyse permet de tirer des enseignements précieux des données nettoyées. Le principe "garbage in, garbage out" rappelle que la qualité des résultats dépend entièrement de la collecte et du nettoyage préalables.</p>
+        </section>
+
+        <section id="conclusion">
+            <h2>Conclusion</h2>
+            <p>Ces trois étapes sont liées : une bonne collecte rend le nettoyage plus facile, qui permet une analyse fiable. Les bases comme pandas pour manipuler les données et les visualisations sont essentielles avant d'explorer l'apprentissage automatique avancé.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; Veille sur l'analyse des données. Réalisé par Adoumangan.</p>
+    </footer>
+</body>
+</html>
